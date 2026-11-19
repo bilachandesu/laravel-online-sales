@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 // ---------- Autentikasi ----------
 Route::middleware('guest')->group(function () {
@@ -19,3 +21,26 @@ Route::get('/', fn () => view('placeholder', ['title' => 'Katalog (sementara)'])
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', fn () => view('placeholder', ['title' => 'Dashboard Admin (sementara)']))->name('dashboard');
 });
+
+Route::prefix('admin') 
+    ->name('admin.') 
+    ->middleware(['auth', 'role:admin']) 
+    ->group(function () {
+        // Route kategori 
+        Route::get('/categories', [CategoryController::class, 'index']) 
+            ->name('categories.index'); 
+ 
+        Route::post('/categories', [CategoryController::class, 'store']) 
+            ->name('categories.store'); 
+ 
+        Route::put('/categories/{category}', [CategoryController::class, 'update']) 
+            ->name('categories.update'); 
+ 
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy']) 
+            ->name('categories.destroy'); 
+ 
+        // Route produk 
+        Route::resource('products', AdminProductController::class) 
+            ->except('show'); 
+ 
+    });
