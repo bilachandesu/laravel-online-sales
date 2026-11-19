@@ -38,5 +38,10 @@ class Product extends Model
     public function scopeActive(Builder $query): Builder 
     { 
         return $query->where('is_active', true); 
-    } 
+    }
+
+    public function stockMovements()
+    { 
+    return $this->hasMany(StockMovement::class); 
+    }
 }
