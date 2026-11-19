@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\ShippingServiceController;
 use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController; 
+use App\Http\Controllers\CustomerOrderController;
 
 // ---------- Autentikasi ----------
 Route::middleware('guest')->group(function () {
@@ -78,9 +80,13 @@ Route::prefix('admin')
         Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
             ->name('shop.show');
 
-        Route::middleware(['auth','role:customer'])->group(function () { 
+        Route::middleware(['auth','role:customer'])->group(function () {
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+        Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+        Route::get('/pesanan', [CustomerOrderController::class, 'index'])->name('orders.index');
+        Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])->name('orders.show');
         Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index'); 
         Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store'); 
         Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update'); 
-        Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy'); 
+        Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
 }); 
