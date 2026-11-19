@@ -4,8 +4,9 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
-use App\Http\Controllers\Admin\StockController; 
+use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\ShippingServiceController;
+use App\Http\Controllers\ProductCatalogController;
 
 // ---------- Autentikasi ----------
 Route::middleware('guest')->group(function () {
@@ -15,7 +16,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 // ---------- Halaman SEMENTARA M1 (diganti pada M4.2 dan M7.4) ----------
 Route::get('/', fn () => view('placeholder', ['title' => 'Katalog (sementara)']))->name('shop.index');
@@ -24,47 +27,52 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/', fn () => view('placeholder', ['title' => 'Dashboard Admin (sementara)']))->name('dashboard');
 });
 
-Route::prefix('admin') 
-    ->name('admin.') 
-    ->middleware(['auth', 'role:admin']) 
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin'])
     ->group(function () {
-        // Route kategori 
-        Route::get('/categories', [CategoryController::class, 'index']) 
-            ->name('categories.index'); 
- 
-        Route::post('/categories', [CategoryController::class, 'store']) 
-            ->name('categories.store'); 
- 
-        Route::put('/categories/{category}', [CategoryController::class, 'update']) 
-            ->name('categories.update'); 
- 
-        Route::delete('/categories/{category}', [CategoryController::class, 'destroy']) 
-            ->name('categories.destroy'); 
- 
-        // Route produk 
-        Route::resource('products', AdminProductController::class) 
-            ->except('show'); 
- 
-            // Route barang masuk dan histori stok 
-Route::get('/stock', [StockController::class, 'index']) 
-    ->name('stock.index'); 
- 
-Route::get('/stock/create', [StockController::class, 'create']) 
-    ->name('stock.create'); 
- 
-Route::post('/stock', [StockController::class, 'store']) 
-    ->name('stock.store'); 
- 
-// Route pengelolaan ekspedisi 
-Route::get('/shipping', [ShippingServiceController::class, 'index']) 
-    ->name('shipping.index'); 
- 
-Route::post('/shipping', [ShippingServiceController::class, 'store']) 
-    ->name('shipping.store'); 
- 
-Route::put('/shipping/{shippingService}', [ShippingServiceController::class, 'update']) 
-    ->name('shipping.update'); 
- 
-Route::delete('/shipping/{shippingService}', [ShippingServiceController::class, 'destroy']) 
-    ->name('shipping.destroy');
+        // Route kategori
+        Route::get('/categories', [CategoryController::class, 'index'])
+            ->name('categories.index');
+
+        Route::post('/categories', [CategoryController::class, 'store'])
+            ->name('categories.store');
+
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])
+            ->name('categories.update');
+
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+            ->name('categories.destroy');
+
+        // Route produk
+        Route::resource('products', AdminProductController::class)
+            ->except('show');
+
+        // Route barang masuk dan histori stok
+        Route::get('/stock', [StockController::class, 'index'])
+            ->name('stock.index');
+
+        Route::get('/stock/create', [StockController::class, 'create'])
+            ->name('stock.create');
+
+        Route::post('/stock', [StockController::class, 'store'])
+            ->name('stock.store');
+
+        // Route pengelolaan ekspedisi
+        Route::get('/shipping', [ShippingServiceController::class, 'index'])
+            ->name('shipping.index');
+
+        Route::post('/shipping', [ShippingServiceController::class, 'store'])
+            ->name('shipping.store');
+
+        Route::put('/shipping/{shippingService}', [ShippingServiceController::class, 'update'])
+            ->name('shipping.update');
+
+        Route::delete('/shipping/{shippingService}', [ShippingServiceController::class, 'destroy'])
+            ->name('shipping.destroy');
     });
+    
+        Route::get('/', [ProductCatalogController::class, 'index'])->name('shop.index');
+
+        Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
+            ->name('shop.show');
