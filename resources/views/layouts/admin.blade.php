@@ -46,7 +46,7 @@
         <main class="admin-main">
             <div class="admin-context">
                 <span>Administrasi / @yield('title','Dashboard')</span>
-                <span>{{ auth()->user()->name }} · Admin</span>
+                <span>{{ auth()->user()?->name ?? 'Admin' }} · Admin</span>
             </div>
 
             @include('layouts.flash')
