@@ -9,7 +9,7 @@
 <body>
     <div class="admin-wrap">
         <aside class="admin-side">
-            <a class="brand" href="{{ route('admin.dashboard') }}">
+            <a class="brand" href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin') }}">
                 ruangbelanja.
             </a>
 
