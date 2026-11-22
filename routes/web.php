@@ -104,4 +104,4 @@ Route::prefix('admin')
         Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store'); 
         Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update'); 
         Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
-}); 
+});
